@@ -1,0 +1,122 @@
+.room-main-container {
+  margin: 32px auto;
+  padding: 18px;
+  border-radius: 16px;
+  margin-left: 80px;
+}
+
+/* Create Room Bar/Button */
+.create-room-bar {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.create-room-btn {
+  padding: 10px 26px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: #4caf50;
+  color: white;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 1px 2px 8px rgba(76,175,80,0.07);
+  cursor: pointer;
+  transition: background 0.18s;
+  width: 200px;
+  margin-top: 20px;
+  margin-left: 20px;
+}
+.create-room-btn:hover {
+  background: #388e3c;
+}
+
+/* Room Card Grid */
+.room-cards-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+/* Each Room Card Matches Your Sketch */
+.room-card {
+  min-width: 220px;
+  min-height: 120px;
+  background: #f7fff7;
+  border: 2.5px solid #4caf50;
+  border-radius: 18px;
+  box-shadow: 2px 4px 10px rgba(76,175,80,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #234d20;
+  cursor: pointer;
+  position: relative;
+  transition: box-shadow 0.18s, background 0.12s;
+}
+.room-card:hover, .room-card.active {
+  background: #e5ffe5;
+  box-shadow: 4px 8px 18px rgba(76,175,80,0.15);
+  border-color: #388e3c;
+}
+
+.room-card small {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  font-size: 10px;
+  color: #888;
+  font-style: italic;
+}
+
+.popup-overlay {
+  background: #47494c;
+  margin-top: 20px;
+  padding: 20px;
+  width: 500px;
+  margin-left: 450px;
+  border-radius: 10px;
+  /* height: 600px; */
+}
+
+.popup{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.popup input {
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background: #374151;
+  color: #fff;
+  font-size: 0.9rem;
+  height: 10px;
+  text-align: center;
+  width: 350px;
+}
+
+.popup-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.popup-buttons button {
+  font-size: 15px;
+  border-radius: 20px;
+  padding: 10px;
+}
+
+@media (max-width: 600px){
+  .room-card small {
+    bottom: 6px;
+    right: 8px;
+    font-size: 0.78em;
+  }
+}
