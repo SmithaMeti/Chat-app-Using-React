@@ -1,9 +1,12 @@
+import { Link } from "react-router-dom";
+import '../styles/Chat.css'
+
 export default function Header({ username, onLogout }) {
 
   return (
     <div>
       <header className="chat-header">
-        <h2 className="chat-title">Welcome, {username}</h2>
+        <Link to="/" className="chat-title">Welcome, {username}</Link>
           <button onClick={onLogout} className="logout">Logout</button>
       </header>
     </div>

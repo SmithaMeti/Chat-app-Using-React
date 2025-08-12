@@ -10,7 +10,7 @@ body {
 .chat-container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 80vh;
 }
 
 /* Header */
@@ -123,32 +123,19 @@ body {
   box-shadow: 0 4px 15px rgba(167, 119, 227, 0.5);
 }
 
-.leave-room-btn {
-  background: #ef4444;
-  border: none;
-  padding: 0.4rem;
-  border-radius: 6px;
-  color: white;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.1s ease;
-  height: 30px;
-  margin-top: 10px;
-}
 
 .room-header {
   display: flex;
   text-align: center;
   justify-content: space-between;
-  background: #1f2937;
-  padding: 0.8rem 1rem;
+  padding-left: 10px;
   border-radius: 10px;
   margin-bottom: 0.8rem;
   color: #fff;
   font-family: 'Poppins', sans-serif;
-  width: 700px;
+  font-size: 20px;
   margin-left: 350px;
-  margin-top: 20px;
+  margin-top: 0;
 }
 
 .leave-room-btn:hover {
@@ -225,13 +212,60 @@ body {
 }
 
 .logout {
-  border-radius: 10px;
-  padding: 5px;
-  width: 100px;
-  font-size: 15px;
-  height: 30px;
+  display: inline-block;          
+  padding: 12px 28px;             
+  border-radius: 12px;            
   background: linear-gradient(90deg, #a777e3, #6e8efb);
+  color: #fff;
+  font-weight:bolder;
+  font-size: 15px;
+  box-shadow: 0 2px 8px rgba(110, 142, 251, 0.15);  
+  border: none;                   
+  cursor: pointer;              
+  transition: 
+    transform 0.18s cubic-bezier(.4,2,.3,1), 
+    box-shadow 0.15s;
+  z-index: 2; 
 }
+
+.back-btn {
+  text-decoration: none;
+  display: inline-block;           /* Ensures the padding and background show up correctly */
+  padding: 12px 28px;              /* More padding for a beefier button */
+  margin: 16px 0;                  /* Space above and below the button */
+  border-radius: 12px;             /* Slightly larger corners for a modern feel */
+  background: linear-gradient(90deg, #a777e3, #6e8efb);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;                 /* Slightly larger font for readability */
+  box-shadow: 0 2px 8px rgba(110, 142, 251, 0.15);  /* Gentle subtle shadow */
+  border: none;                    /* Removes default borders if it’s a <button> */
+  cursor: pointer;                 /* Pointer cursor for interactivity */
+  transition: 
+    transform 0.18s cubic-bezier(.4,2,.3,1), 
+    box-shadow 0.15s;
+  z-index: 2;                      /* Higher layering if needed */
+}
+
+.back-btn:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 8px 24px rgba(167, 119, 227, 0.28);
+  text-decoration: none;           /* Ensures no underline on hover */
+}
+
+.logout:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow: 0 8px 24px rgba(167, 119, 227, 0.28);
+  text-decoration: none;           /* Ensures no underline on hover */
+}
+
+
+.chat-title {
+  text-decoration: none;
+  color: #fff;
+}
+
+
 
 /* Animation */
 @keyframes fadeIn {

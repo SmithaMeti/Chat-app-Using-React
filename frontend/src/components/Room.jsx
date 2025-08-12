@@ -1,37 +1,51 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import "../styles/Room.css";
 
-export default function Room({ currentRoom, onSelectionRoom, rooms, onCreateRoom }) {
+export default function Room({
+  rooms,
+  onCreateRoom,
+  onDeleteRoom,
+}) {
   const [showPopup, setShowPopup] = useState(false);
   const [newRoomName, setNewRoomName] = useState("");
 
   const handleCreateRoomClick = () => {
-    const trimmed = newRoomName.trim()
-    if(!trimmed) alert("room name cannot be empty")
-    onCreateRoom(trimmed)
+    const trimmed = newRoomName.trim();
+    if (!trimmed) {
+      toast.error("Room name cannot be empty");
+      return;
+    }
+    onCreateRoom(trimmed);
     setShowPopup(false);
     setNewRoomName("");
   };
+
+  const handleDeleteRoom = (roomId) => {
+    onDeleteRoom(roomId);
+  };
+
   return (
     <>
       <button onClick={() => setShowPopup(true)} className="create-room-btn">
         Create Room
       </button>
       {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup">
-            <h3>RoomName: </h3>
+        <div className="modal-overlay">
+          <div className="modal">
+            <h3>Create New Room</h3>
             <input
               type="text"
               value={newRoomName}
               onChange={(e) => setNewRoomName(e.target.value)}
-              placeholder="Enter the room name"
+              placeholder="Enter room name"
               autoFocus
             />
-          </div>
-          <div className="popup-buttons">
-            <button onClick={handleCreateRoomClick}>create</button>
-            <button onClick={() => setShowPopup(false)}>Cancel</button>
+            <div className="modal-buttons">
+              <button onClick={() => setShowPopup(false)}>Cancel</button>
+              <button onClick={handleCreateRoomClick}>Create</button>
+            </div>
           </div>
         </div>
       )}
@@ -40,12 +54,16 @@ export default function Room({ currentRoom, onSelectionRoom, rooms, onCreateRoom
         <br />
         <div className="room-cards-container">
           {rooms.map((room) => (
-            <>
-            <div className={`room-card ${room.name === currentRoom ? "active-room": ""}`} key={room._id} onClick={() => onSelectionRoom(room.name)} >
-              {room.name}
-             <small>Created By: {room.creator}</small> 
+            <div className={`room-card`} key={room._id}>
+              <Link to={`/chat/${room.name}`} className="room-link">{room.name}</Link>
+              <small>Created By: {room.creator}</small>
+              <button
+                onClick={() => handleDeleteRoom(room._id)}
+                className="delete-btn"
+              >
+                X
+              </button>
             </div>
-             </>
           ))}
         </div>
         <br />

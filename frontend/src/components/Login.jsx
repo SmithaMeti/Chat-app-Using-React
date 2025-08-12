@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 import '../styles/Login.css'
 
 export default function Login({ onLoginSuccess, switchToRegister }) {
@@ -6,7 +7,10 @@ export default function Login({ onLoginSuccess, switchToRegister }) {
   const [password, setPassword] = useState("");
 
   const handleLogin = async () => {
-    if (!username || !password) return alert("Enter both the fields");
+    if (!username || !password) {
+      toast.error("Enter both the fields");
+      return;
+    }
     try {
       const res = await fetch("http://localhost:5000/login", {
         method: "POST",
@@ -15,14 +19,14 @@ export default function Login({ onLoginSuccess, switchToRegister }) {
       });
       const data = await res.json();
       if (res.ok) {
-        alert(data.message);
+        toast.success(data.message);
         onLoginSuccess(username);
       } else {
-        alert(data.message);
+        toast.error(data.message);
       }
     } catch (err) {
       console.error(err);
-      alert("server error");
+      toast.error("Server error");
     }
   };
   return (

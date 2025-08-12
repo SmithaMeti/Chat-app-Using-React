@@ -49,6 +49,7 @@ const Room = mongoose.model("Room", roomSchema);
 
 app.post("/register", async (req, res) => {
   const { username, password } = req.body;
+  console.log("Register request body:", req.body);
   if (!username || !password)
     return res.status(404).json({ message: "Username and password are required" });
 
@@ -61,6 +62,7 @@ app.post("/register", async (req, res) => {
     await new User({ username, password: hashPassword }).save();
     res.status(201).json({ message: "User registered successfully" });
   } catch (err) {
+    console.error("Register error:", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -80,6 +82,15 @@ io.on("connection", async (socket) => {
   console.log("User connected:", socket.id);
 
   // Send all rooms on connect
+  socket.on("get_rooms", async () => {
+    try {
+      const rooms = await Room.find({});
+      socket.emit("room_list", rooms);
+    } catch (err) {
+      console.error("Error fetching rooms:", err);
+    }
+  });
+
   try {
     const rooms = await Room.find({});
     socket.emit("room_list", rooms);
@@ -97,9 +108,21 @@ io.on("connection", async (socket) => {
       }
       const newRoom = new Room({ name, creator });
       await newRoom.save();
+      console.log("Room created:", newRoom);
       io.emit("room_created", newRoom);
     } catch (err) {
       console.error("Error creating room:", err);
+      socket.emit("room_error", { message: "Server error" });
+    }
+  });
+
+  socket.on("delete_room", async ({ roomId }) => {
+    try {
+      await Room.findByIdAndDelete(roomId);
+      const rooms = await Room.find({});
+      io.emit("room_list", rooms);
+    } catch (err) {
+      console.error("Error deleting room:", err);
       socket.emit("room_error", { message: "Server error" });
     }
   });

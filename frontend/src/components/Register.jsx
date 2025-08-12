@@ -1,12 +1,18 @@
 import React, { useState } from "react";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 import "../styles/Register.css"
 
-export default function Register({ switchToLogin }) {
+export default function Register() {
   const [username, setusername] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleRegister = async () => {
-    if (!username || !password) return alert("Enter both the fields");
+    if (!username || !password) {
+      toast.error("Enter both the fields");
+      return;
+    }
     try {
       const res = await fetch("http://localhost:5000/register", {
         method: "POST",
@@ -15,14 +21,14 @@ export default function Register({ switchToLogin }) {
       });
       const data = await res.json();
       if (res.ok) {
-        alert(data.message);
-        switchToLogin();
+        toast.success(data.message);
+        navigate('/');
       } else {
-        alert(data.message);
+        toast.error(data.message);
       }
     } catch (err) {
       console.error(err);
-      alert("Server error");
+      toast.error("Server error");
     }
   };
 
@@ -43,7 +49,7 @@ export default function Register({ switchToLogin }) {
           onChange={(e) => setPassword(e.target.value)}
         />
         <button onClick={handleRegister}>Register</button>
-        <p className="switch-text" onClick={switchToLogin}>
+        <p className="switch-text" onClick={() => navigate('/')}>
           Already have an account? <span>Login here</span>
         </p>
       </div>
